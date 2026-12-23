@@ -4,7 +4,7 @@ import boto3
 import pytest
 from moto import mock_aws
 
-REGION = "ca-central-1"
+REGION = "us-east-2"
 TABLE = "test-applications"
 BUCKET = "test-documents"
 

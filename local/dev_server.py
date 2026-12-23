@@ -26,8 +26,8 @@ AWS_URL = f"http://localhost:{AWS_PORT}"
 os.environ.update(
     AWS_ACCESS_KEY_ID="local",
     AWS_SECRET_ACCESS_KEY="local",  # noqa: S106 (not a real secret)
-    AWS_REGION="ca-central-1",
-    AWS_DEFAULT_REGION="ca-central-1",
+    AWS_REGION="us-east-2",
+    AWS_DEFAULT_REGION="us-east-2",
     AWS_ENDPOINT_URL=AWS_URL,
     S3_ENDPOINT_URL=AWS_URL,
     S3_ADDRESSING_STYLE="path",

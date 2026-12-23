@@ -23,7 +23,7 @@ variable "gitlab_url" {
 
 variable "region" {
   type    = string
-  default = "ca-central-1"
+  default = "us-east-2"
 }
 
 variable "project" {

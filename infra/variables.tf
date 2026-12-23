@@ -5,9 +5,9 @@ variable "project" {
 }
 
 variable "region" {
-  description = "AWS region to deploy to."
+  description = "AWS region to deploy to. Must be the one your AWS project was given."
   type        = string
-  default     = "ca-central-1"
+  default     = "us-east-2"
 }
 
 variable "sender_email" {
@@ -21,7 +21,7 @@ variable "alert_email" {
 }
 
 variable "monthly_budget_usd" {
-  description = "AWS emails you when spending gets close to this amount."
+  description = "AWS emails you when spending gets close to this amount. Set to 0 for no budget."
   type        = number
   default     = 5
 }

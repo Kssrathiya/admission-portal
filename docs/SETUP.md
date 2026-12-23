@@ -23,15 +23,26 @@ Do Part 1 first. Part 2 needs an AWS account and takes the portal live.
 
 ## Part 2: Put it live on AWS
 
-### 1. Protect your account
+These steps are for the newer AWS sign-up, where your work sits in a "project" and you sign in with an AWS
+Builder ID. There is no root user and no Region menu.
 
-Turn on MFA for the root user and create a separate admin user for daily work. The Terraform code also
-creates a budget that emails you near 5 USD a month.
+### 1. Protect your account and check your Region
+
+1. Open <https://settings.aws.com> and choose **Manage security and sign-in**.
+2. On the **Security** page choose **Register device**, then **Authenticator app**, and follow the steps.
+3. Back in AWS Settings choose **Project**, then **Overview > Additional Info**, and read the **Region**. AWS
+   picks it from your country and it cannot be changed. This project uses `us-east-2` (Ohio), the one given
+   to Canada and the United States. If yours is different, change the `region` default in
+   `infra/variables.tf` and `bootstrap/main.tf`, then push.
+
+You do not need to "activate advanced features". It cannot be undone.
+
+The Terraform code also creates a budget that emails you near 5 USD a month.
 
 ### 2. Let GitLab deploy to AWS (one time)
 
-1. Sign in to the AWS console, switch to **Canada (Central)** and open **CloudShell** (the terminal icon at
-   the top). It is already signed in as you, so no access keys are needed.
+1. Open the AWS console and choose **CloudShell** (the terminal icon at the top). It is already signed in as
+   you, so no access keys are needed.
 2. Choose **Actions > Upload file** and upload `bootstrap/main.tf`.
 3. Run this, with your own GitLab username:
 
@@ -80,6 +91,7 @@ until you verify that address in SES or ask AWS for production access.
 |---|---|
 | `Not authorized to perform sts:AssumeRoleWithWebIdentity` | The `gitlab_project` in step 2 must match your project path exactly, and the job must run on `main`. |
 | `Your account must be verified before you can add new CloudFront resources` | New accounts sometimes need this. Open a free AWS Support case and ask for CloudFront access. |
+| `explicit deny in a service control policy` | AWS does not allow that action on this type of account. If it mentions `budgets`, add the GitLab variable `TF_VAR_monthly_budget_usd` with the value `0` and run the pipeline again. If it mentions a Region, check step 1. |
 | No status email | Check spam, then check that both sender and recipient are verified in SES. |
 | "Something went wrong" on the website | Open CloudWatch > Log groups > `/aws/lambda/admission-portal-api`. |
 

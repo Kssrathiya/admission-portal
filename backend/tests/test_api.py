@@ -88,7 +88,7 @@ def test_upload_slip_limits_size_type_and_location(call):
         body={"doc_type": "transcript", "content_type": "application/pdf"},
     )
     assert status == 200
-    assert slip["url"] == f"https://{BUCKET}.s3.ca-central-1.amazonaws.com/"
+    assert slip["url"] == f"https://{BUCKET}.s3.us-east-2.amazonaws.com/"
     conditions = json.loads(base64.b64decode(slip["fields"]["policy"]))["conditions"]
     assert ["content-length-range", 1, 5 * 1024 * 1024] in conditions
     assert {"Content-Type": "application/pdf"} in conditions

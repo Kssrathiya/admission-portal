@@ -68,6 +68,8 @@ resource "aws_cloudwatch_metric_alarm" "failed_emails" {
 }
 
 resource "aws_budgets_budget" "monthly" {
+  count = var.monthly_budget_usd > 0 ? 1 : 0
+
   name         = "${var.project}-monthly"
   budget_type  = "COST"
   limit_amount = tostring(var.monthly_budget_usd)
