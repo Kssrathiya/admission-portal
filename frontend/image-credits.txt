@@ -1,0 +1,15 @@
+All paintings are from the Smithsonian's open access collections and are in the
+public domain (CC0): https://www.si.edu/openaccess
+
+chapel.jpg   David Roberts, King's College Chapel, Cambridge, 1837
+             https://americanart.si.edu/collections/search/artwork/?id=21036
+study.jpg    Arthur Frederick Payne, Pynson Wilmot Bennitt's Room, Trinity College, Oxford, 1857
+             https://collection.cooperhewitt.org/view/objects/asitem/id/229962
+room.jpg     George Pyne, George James Drummond's Room at Oxford, 1853
+             https://collection.cooperhewitt.org/view/objects/asitem/id/229953
+hall.jpg     Joseph Nash the Elder, View of the Dining Hall in Magdalen College, Oxford, 1856
+             https://collection.cooperhewitt.org/view/objects/asitem/id/229959
+library.jpg  Rudolf von Alt, The Library in the Apartment of Count Lanckoronski in Vienna, 1881
+             https://collection.cooperhewitt.org/view/objects/asitem/id/229970
+
+The pictures were cropped and made smaller for the web.

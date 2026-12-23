@@ -1,0 +1,101 @@
+# test -> plan -> deploy
+# Every push is tested. Only the main branch can reach AWS, and only after you
+# press the button on the deploy job.
+
+stages: [test, plan, deploy]
+
+# Run once per change: for merge requests, and for the main branch.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+backend-tests:
+  stage: test
+  image: python:3.13-slim
+  variables:
+    PIP_CACHE_DIR: $CI_PROJECT_DIR/.cache/pip
+  cache:
+    key:
+      files: [backend/requirements-dev.txt]
+    paths: [.cache/pip]
+  script:
+    - pip install --quiet -r backend/requirements-dev.txt
+    - ruff check backend local
+    - ruff format --check backend local
+    - cd backend
+    - pytest --cov=portal --cov-report=term --cov-report=xml --cov-fail-under=90 --junitxml=report.xml
+  coverage: '/^TOTAL.+?(\d+)%$/'
+  artifacts:
+    when: always
+    reports:
+      junit: backend/report.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: backend/coverage.xml
+
+.terraform:
+  image:
+    name: hashicorp/terraform:1.17
+    entrypoint: [""]
+
+terraform-check:
+  extends: .terraform
+  stage: test
+  script:
+    - terraform fmt -check -recursive
+    - for dir in infra bootstrap; do terraform -chdir=$dir init -backend=false -input=false && terraform -chdir=$dir validate || exit 1; done
+
+# Shared by plan and deploy: signs in to AWS and connects to the state in GitLab.
+.aws:
+  extends: .terraform
+  rules:
+    # Skipped until you have finished docs/SETUP.md and added this variable.
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $AWS_ROLE_ARN
+  # GitLab issues a signed, short-lived identity token. AWS swaps it for
+  # temporary credentials, so no AWS password is ever stored in GitLab.
+  id_tokens:
+    AWS_TOKEN:
+      aud: sts.amazonaws.com
+  variables:
+    AWS_WEB_IDENTITY_TOKEN_FILE: /tmp/aws-token
+    AWS_ROLE_SESSION_NAME: gitlab-$CI_PIPELINE_ID
+    TF_IN_AUTOMATION: "true"
+    TF_HTTP_ADDRESS: $CI_API_V4_URL/projects/$CI_PROJECT_ID/terraform/state/production
+    TF_HTTP_LOCK_ADDRESS: $TF_HTTP_ADDRESS/lock
+    TF_HTTP_UNLOCK_ADDRESS: $TF_HTTP_ADDRESS/lock
+    TF_HTTP_LOCK_METHOD: POST
+    TF_HTTP_UNLOCK_METHOD: DELETE
+    TF_HTTP_USERNAME: gitlab-ci-token
+    TF_HTTP_PASSWORD: $CI_JOB_TOKEN
+  before_script:
+    - echo "$AWS_TOKEN" > "$AWS_WEB_IDENTITY_TOKEN_FILE"
+    - cd infra
+    - terraform init -input=false
+  resource_group: production # Never run two at the same time.
+
+plan:
+  extends: .aws
+  stage: plan
+  script:
+    - terraform plan -input=false -out=plan.tfplan
+  artifacts:
+    access: developer # Plans can contain private details.
+    expire_in: 1 week
+    paths: [infra/plan.tfplan, infra/build/]
+
+deploy:
+  extends: .aws
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $AWS_ROLE_ARN
+      when: manual
+  script:
+    - terraform apply -input=false plan.tfplan
+    - echo "WEBSITE_URL=$(terraform output -raw website_url)" >> "$CI_PROJECT_DIR/deploy.env"
+  artifacts:
+    reports:
+      dotenv: deploy.env
+  environment:
+    name: production
+    url: $WEBSITE_URL

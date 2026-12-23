@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Staff review | Admission Portal</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="admin.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/"><img src="icon.svg" alt="" width="28" height="28" />Admission Portal</a>
+      <a class="nav-link" href="/">Applicant view</a>
+      <div id="account"></div>
+    </header>
+    <main>
+      <p id="message" class="message" role="status" hidden></p>
+      <section id="signed-out" hidden>
+        <div class="hero">
+          <div class="hero-text">
+            <h1>Staff review</h1>
+            <p>Read applications, open documents and record decisions. Sign in with an admissions staff account.</p>
+            <button id="sign-in" class="accent">Sign in</button>
+          </div>
+          <img class="hero-art" src="library.jpg" alt="Painting of a library with a chandelier, green leather chairs and full bookshelves" />
+        </div>
+      </section>
+      <section id="signed-in" hidden>
+        <div id="staff-tools" hidden>
+          <div class="banner"><h1>Staff review</h1></div>
+          <div class="page">
+            <div id="status-tabs" class="tabs" role="group" aria-label="Show applications by status"></div>
+            <div id="applications"></div>
+            <button id="load-more" class="secondary" hidden>Load more</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>Paintings from the <a href="https://www.si.edu/openaccess">Smithsonian open access collections</a>.</p>
+    </footer>
+  </body>
+</html>

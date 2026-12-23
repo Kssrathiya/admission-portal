@@ -1,0 +1,6 @@
+# Only for tests and local development. Lambda already includes boto3.
+boto3>=1.40
+moto[dynamodb,s3,ses,server]>=5.1,<6
+pytest>=8
+pytest-cov>=6
+ruff>=0.12

@@ -1,0 +1,4 @@
+# Only needed if you run Terraform from your laptop. In GitLab these come from
+# CI/CD variables. Copy to terraform.tfvars (Git ignores that file).
+sender_email = "you@example.com"
+alert_email  = "you@example.com"

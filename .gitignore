@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+report.xml
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+infra/build/
+plan.tfplan
+.DS_Store
+.vscode/
+.idea/

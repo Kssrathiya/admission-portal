@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admission Portal</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="applicant.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/"><img src="icon.svg" alt="" width="28" height="28" />Admission Portal</a>
+      <a id="staff-link" class="nav-link" href="admin.html" hidden>Staff review</a>
+      <div id="account"></div>
+    </header>
+    <main>
+      <p id="message" class="message" role="status" hidden></p>
+      <section id="signed-out" hidden>
+        <div class="hero">
+          <div class="hero-text">
+            <h1>Your place starts with one form.</h1>
+            <p>Apply for your program, upload your documents and follow your application until a decision is made.</p>
+            <button id="sign-in" class="accent">Sign in or create an account</button>
+          </div>
+          <img class="hero-art" src="chapel.jpg" alt="Painting of the carved stalls and tall windows of King's College Chapel, Cambridge" />
+        </div>
+        <div class="page">
+          <h2>How it works</h2>
+          <ol class="steps">
+            <li>
+              <figure>
+                <img src="study.jpg" alt="Painting of a student's desk covered in books" loading="lazy" />
+                <figcaption>A room at Trinity College, Oxford, 1857</figcaption>
+              </figure>
+              <h3>Fill in the form</h3>
+              <p>Tell us who you are and why you want to join. Save a draft and change it whenever you like.</p>
+            </li>
+            <li>
+              <figure>
+                <img src="room.jpg" alt="Painting of a bright study with framed pictures" loading="lazy" />
+                <figcaption>A room at Oxford, 1853</figcaption>
+              </figure>
+              <h3>Add your documents</h3>
+              <p>You need a transcript and a photo ID, each a PDF, JPEG or PNG of up to 5 MB.</p>
+            </li>
+            <li>
+              <figure>
+                <img src="hall.jpg" alt="Painting of a panelled hall with tall windows and portraits" loading="lazy" />
+                <figcaption>The hall of Magdalen College, Oxford, 1856</figcaption>
+              </figure>
+              <h3>Follow the decision</h3>
+              <p>See where your application is at any time. We also email you when it moves forward.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section id="signed-in" hidden>
+        <div class="banner">
+          <h1>Your applications</h1>
+          <button id="new-application" class="accent">New application</button>
+        </div>
+        <div class="page">
+          <form id="application-form" class="card" hidden>
+            <h2 id="form-title">New application</h2>
+            <div class="fields">
+              <label>Full name <input name="full_name" maxlength="100" autocomplete="name" required /></label>
+              <label>Phone <input name="phone" type="tel" maxlength="30" autocomplete="tel" required /></label>
+              <label class="wide">
+                Program
+                <select name="program" required>
+                  <option value="">Choose a program</option>
+                  <option value="computer-science">Computer Science</option>
+                  <option value="data-science">Data Science</option>
+                  <option value="business">Business</option>
+                  <option value="engineering">Engineering</option>
+                </select>
+              </label>
+              <label class="wide">
+                Why do you want to join?
+                <textarea name="statement" rows="6" maxlength="2000" required></textarea>
+              </label>
+            </div>
+            <div class="actions">
+              <button type="submit">Save draft</button>
+              <button type="button" id="cancel" class="secondary">Cancel</button>
+            </div>
+          </form>
+          <div id="applications"></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>Paintings from the <a href="https://www.si.edu/openaccess">Smithsonian open access collections</a>.</p>
+    </footer>
+  </body>
+</html>

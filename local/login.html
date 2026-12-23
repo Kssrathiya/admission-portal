@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Local sign-in</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/"><img src="icon.svg" alt="" width="28" height="28" />Admission Portal</a>
+    </header>
+    <main>
+      <div class="banner"><h1>Local sign-in</h1></div>
+      <div class="page">
+        <p>This stands in for Cognito while you develop. There are no passwords and it never goes to AWS.</p>
+        <div class="actions">
+          <button data-user="student@example.com">Sign in as a student</button>
+          <button data-user="staff@example.com" data-admin class="secondary">Sign in as staff</button>
+        </div>
+      </div>
+    </main>
+    <script type="module">
+      for (const button of document.querySelectorAll("button")) {
+        button.onclick = () => {
+          const claims = {
+            sub: button.dataset.user,
+            email: button.dataset.user,
+            exp: Math.floor(Date.now() / 1000) + 3600,
+            "cognito:groups": "admin" in button.dataset ? ["admins"] : [],
+          };
+          sessionStorage.setItem("token", `local.${btoa(JSON.stringify(claims))}.unsigned`);
+          location.replace(sessionStorage.getItem("returnTo") ?? "/");
+          sessionStorage.removeItem("returnTo");
+        };
+      }
+    </script>
+  </body>
+</html>
